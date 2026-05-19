@@ -1,7 +1,7 @@
 [project]
 name = "astronet-backend"
 version = "0.1.0"
-description = "Local-only FastAPI Backend for Frontend for Astronet."
+description = "Local-only FastAPI internal API for Astronet."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
