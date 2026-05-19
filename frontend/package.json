@@ -1,5 +1,5 @@
 {
-  "name": "rr-app",
+  "name": "@astronet/frontend",
   "private": true,
   "type": "module",
   "scripts": {

@@ -1,1 +1,10 @@
+.DS_Store
 .codex/
+.env
+.env.*
+!.env.example
+node_modules/
+build/
+dist/
+.turbo/
+coverage/
