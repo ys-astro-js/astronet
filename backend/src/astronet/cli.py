@@ -1,6 +1,6 @@
 import uvicorn
 
-from astronet.core.config import get_settings
+from astronet.config import get_settings
 
 
 def main() -> None:

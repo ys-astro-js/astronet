@@ -1,9 +1,9 @@
 from functools import lru_cache
 from ipaddress import ip_address
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import Depends
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,28 +19,47 @@ class Settings(BaseSettings):
     port: int = Field(default=8000, ge=1, le=65535)
     env: str = "development"
     reload: bool = False
+    bind_scope: Literal["loopback", "container"] = "loopback"
 
     @field_validator("host")
     @classmethod
-    def host_must_be_loopback(cls, value: str) -> str:
+    def host_must_not_be_empty(cls, value: str) -> str:
         host = value.strip()
         if not host:
             raise ValueError("BACKEND_HOST must not be empty.")
 
-        if host.lower() == "localhost":
-            return host
+        return host
+
+    @model_validator(mode="after")
+    def host_must_match_bind_scope(self) -> "Settings":
+        if self.host.lower() == "localhost":
+            return self
 
         try:
-            parsed_address = ip_address(host)
+            parsed_address = ip_address(self.host)
         except ValueError as exc:
             raise ValueError(
                 "BACKEND_HOST must be a loopback IP address or localhost."
             ) from exc
 
-        if not parsed_address.is_loopback:
+        if parsed_address.is_loopback:
+            return self
+
+        if self.bind_scope == "container" and self.host == "0.0.0.0":
+            return self
+
+        if self.bind_scope == "container" and self.host == "::":
+            return self
+
+        if self.bind_scope == "container":
+            raise ValueError(
+                "BACKEND_HOST must be 0.0.0.0 or :: for container binding."
+            )
+
+        if self.bind_scope == "loopback":
             raise ValueError("BACKEND_HOST must bind only to a loopback address.")
 
-        return host
+        return self
 
 
 @lru_cache

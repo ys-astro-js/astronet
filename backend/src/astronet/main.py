@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 from astronet import __version__
 from astronet.api.router import api_router
-from astronet.core.config import get_settings
+from astronet.config import get_settings
 
 
 def create_app() -> FastAPI:

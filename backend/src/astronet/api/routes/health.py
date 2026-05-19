@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from astronet import __version__
-from astronet.core.config import SettingsDep
+from astronet.config import SettingsDep
 from astronet.schemas.health import HealthResponse, StatusResponse
 
 router = APIRouter(tags=["health"])
