@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from astronet_backend.main import app
+from astronet.main import app
 
 client = TestClient(app)
 

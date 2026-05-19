@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from astronet_backend.core.config import Settings
+from astronet.core.config import Settings
 
 
 @pytest.mark.parametrize("host", ["127.0.0.1", "localhost", "::1"])
