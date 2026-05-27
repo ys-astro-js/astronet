@@ -1,16 +1,31 @@
+import type { LoaderFunctionArgs } from "react-router"
+import { Link, useLoaderData } from "react-router"
+
 import { Button } from "~/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
+import { requireUser } from "~/lib/auth-session.server"
+
+export async function loader({ request }: LoaderFunctionArgs) {
+  const user = await requireUser(request)
+
+  return { user }
+}
 
 export default function Home() {
+  const { user } = useLoaderData<typeof loader>()
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-      </div>
-    </div>
+    <main className="flex min-h-svh items-center p-6">
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle>Welcome, {user.name || user.email}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Button render={<Link to="/settings/account" />}>
+            Account settings
+          </Button>
+        </CardContent>
+      </Card>
+    </main>
   )
 }

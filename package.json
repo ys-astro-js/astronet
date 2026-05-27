@@ -7,7 +7,7 @@
     "setup": "pnpm install && cd backend && uv sync",
     "dev": "pnpm --filter @astronet/frontend dev",
     "build": "pnpm --filter @astronet/frontend build",
-    "check": "pnpm --filter @astronet/frontend typecheck && cd backend && uv run pytest",
+    "check": "pnpm --filter @astronet/frontend typecheck && pnpm --filter @astronet/frontend test && cd backend && uv run pytest",
     "format": "pnpm --filter @astronet/frontend format"
   },
   "engines": {

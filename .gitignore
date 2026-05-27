@@ -1,9 +1,14 @@
 .DS_Store
 .codex/
+
+# Environment variables
 .env
 .env.*
 !.env.example
+!.env.*.example
+
 node_modules/
+.pnpm-store/
 build/
 dist/
 .turbo/
